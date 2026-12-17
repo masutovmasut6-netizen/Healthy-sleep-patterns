@@ -1,0 +1,2525 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сон и Разум — Интерактивный гид по восстановлению сна для старшеклассников</title>
+  <meta name="description" content="Индивидуальный проект 10 класса: влияние режима и продолжительности сна на успеваемость и концентрацию внимания старшеклассников.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-obsidian: #07090D;
+      --bg-surface: #0C1017;
+      --bg-elevated: rgba(15, 20, 29, 0.78);
+      --gold: #D4AF37;
+      --gold-light: #F0D483;
+      --gold-deep: #A68421;
+      --gold-hairline: rgba(212, 175, 55, 0.24);
+      --gold-hairline-strong: rgba(240, 212, 131, 0.56);
+      --ivory: #F5F2EB;
+      --muted: #8F96A3;
+      --muted-soft: rgba(143, 150, 163, 0.2);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+      --container-max: 1320px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--ivory);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Subtle ambient gold glow & film grain finish */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(60% 45% at 50% 0%, rgba(212, 175, 55, 0.06) 0%, transparent 70%),
+        radial-gradient(45% 40% at 88% 60%, rgba(212, 175, 55, 0.04) 0%, transparent 70%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 95;
+      opacity: 0.028;
+      background-image: radial-gradient(rgba(245, 242, 235, 0.9) 0.5px, transparent 0.5px);
+      background-size: 3px 3px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    img, video {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 clamp(20px, 5vw, 64px);
+    }
+
+    /* Top reading progress hairline */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      z-index: 100;
+      background: rgba(212, 175, 55, 0.08);
+      pointer-events: none;
+    }
+
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--gold-light));
+      box-shadow: 0 0 12px rgba(240, 212, 131, 0.45);
+      transition: width 0.08s linear;
+    }
+
+    /* ===================== HEADER ===================== */
+    .site-header {
+      position: fixed;
+      top: 2px;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      padding: 22px 0;
+      transition: background-color 0.45s var(--ease-editorial),
+                  backdrop-filter 0.45s var(--ease-editorial),
+                  padding 0.45s var(--ease-editorial),
+                  border-color 0.45s var(--ease-editorial);
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.is-scrolled {
+      padding: 14px 0;
+      background-color: rgba(7, 9, 13, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom-color: var(--gold-hairline);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      white-space: nowrap;
+      transition: color 0.3s ease;
+    }
+
+    .brand-mark svg {
+      width: 16px;
+      height: 16px;
+      color: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    .brand-mark:hover {
+      color: var(--gold-light);
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 3vw, 38px);
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(245, 242, 235, 0.72);
+      white-space: nowrap;
+      padding: 4px 0;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s var(--ease-editorial);
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible,
+    .nav-link.is-active {
+      color: var(--ivory);
+      outline: none;
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after,
+    .nav-link.is-active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* ===================== HERO ===================== */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      background-color: var(--bg-obsidian);
+      padding: 124px 0 42px;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background-color: var(--bg-obsidian);
+      background-image: url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1920&q=85");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.04);
+      filter: brightness(0.58) contrast(1.08) saturate(0.86);
+    }
+
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(7, 9, 13, 0.16) 0%, rgba(7, 9, 13, 0.8) 78%),
+        linear-gradient(180deg, rgba(7, 9, 13, 0.76) 0%, rgba(7, 9, 13, 0.25) 36%, rgba(7, 9, 13, 0.72) 82%, #07090D 100%);
+    }
+
+    /* Subtle architectural orbital rings behind Hero headline */
+    .hero-orbit {
+      position: absolute;
+      top: 46%;
+      left: 50%;
+      width: min(680px, 92vw);
+      height: min(680px, 92vw);
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.22;
+      animation: orbitSpin 80s linear infinite;
+    }
+
+    @keyframes orbitSpin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 920px;
+      margin: auto;
+      padding: 20px 0 36px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.73rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 26px;
+    }
+
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    .hero-eyebrow::after {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(3.4rem, 8.6vw, 7.4rem);
+      font-weight: 300;
+      line-height: 0.94;
+      letter-spacing: -0.025em;
+      color: var(--ivory);
+      margin-bottom: 26px;
+      text-shadow: 0 12px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      background: linear-gradient(135deg, #F8E5A8 0%, #D4AF37 55%, #B89128 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.98rem, 1.45vw, 1.16rem);
+      font-weight: 300;
+      line-height: 1.72;
+      color: rgba(245, 242, 235, 0.84);
+      max-width: 620px;
+      margin: 0 auto 40px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 34px;
+      border: 1px solid var(--gold);
+      background: rgba(7, 9, 13, 0.48);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--ivory);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: background-color 0.35s var(--ease-editorial),
+                  border-color 0.35s var(--ease-editorial),
+                  color 0.35s var(--ease-editorial),
+                  transform 0.35s var(--ease-editorial),
+                  box-shadow 0.35s var(--ease-editorial);
+    }
+
+    .btn-gold:hover,
+    .btn-gold:focus-visible {
+      background-color: var(--gold);
+      border-color: var(--gold-light);
+      color: var(--bg-obsidian);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(212, 175, 55, 0.24);
+      outline: none;
+    }
+
+    .btn-gold svg {
+      width: 15px;
+      height: 15px;
+      transition: transform 0.35s var(--ease-editorial);
+    }
+
+    .btn-gold:hover svg {
+      transform: translateY(3px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 26px;
+      border: 1px solid rgba(245, 242, 235, 0.18);
+      background: rgba(7, 9, 13, 0.3);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: rgba(245, 242, 235, 0.85);
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: border-color 0.3s ease, color 0.3s ease, background-color 0.3s ease;
+    }
+
+    .btn-ghost:hover,
+    .btn-ghost:focus-visible {
+      border-color: var(--gold-hairline-strong);
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.08);
+      outline: none;
+    }
+
+    /* Hero bottom key facts ribbon */
+    .hero-ribbon {
+      position: relative;
+      z-index: 2;
+      margin-top: auto;
+      padding-top: 24px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--gold-hairline);
+      background: rgba(10, 14, 21, 0.64);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .hero-stat {
+      padding: 20px 26px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .hero-stat + .hero-stat {
+      border-left: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    .hero-stat-num {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 2.4vw, 2.25rem);
+      font-weight: 400;
+      line-height: 1;
+      color: var(--gold-light);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-stat-label {
+      font-size: 0.76rem;
+      line-height: 1.4;
+      color: rgba(245, 242, 235, 0.72);
+      text-align: right;
+    }
+
+    /* ===================== SHARED SECTION STYLES ===================== */
+    .section {
+      position: relative;
+      padding: clamp(80px, 10vw, 140px) 0;
+    }
+
+    .section-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-hairline), transparent);
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .section-label::before {
+      content: "";
+      width: 30px;
+      height: 1px;
+      background-color: var(--gold);
+    }
+
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 5vw, 4.3rem);
+      font-weight: 300;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: var(--ivory);
+    }
+
+    .section-heading em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s var(--ease-editorial), transform 0.85s var(--ease-editorial);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===================== SCREEN 2: INTERACTIVE BEFORE/AFTER COMPARISON ===================== */
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: stretch;
+    }
+
+    .comparison-visual {
+      position: relative;
+      min-height: 560px;
+      overflow: hidden;
+      border: 1px solid var(--gold-hairline);
+      background-color: var(--bg-surface);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      touch-action: pan-y;
+      user-select: none;
+      cursor: ew-resize;
+    }
+
+    .comparison-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .comparison-photo--deprived {
+      filter: brightness(0.68) contrast(1.12) saturate(0.68);
+    }
+
+    .comparison-reveal-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      clip-path: inset(0 0 0 82%);
+      transition: clip-path 0.55s var(--ease-editorial);
+      will-change: clip-path;
+      pointer-events: none;
+    }
+
+    .comparison-visual.is-dragging .comparison-reveal-layer {
+      transition: none;
+    }
+
+    .comparison-photo--optimal {
+      filter: brightness(0.82) contrast(1.06) saturate(1.02);
+    }
+
+    .comparison-photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 9, 13, 0.32) 0%, rgba(7, 9, 13, 0.08) 42%, rgba(7, 9, 13, 0.88) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Draggable golden divider handle */
+    .curtain-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 82%;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(240, 212, 131, 0.2), var(--gold-light), rgba(240, 212, 131, 0.2));
+      z-index: 4;
+      transform: translateX(-50%);
+      transition: left 0.55s var(--ease-editorial);
+      pointer-events: none;
+    }
+
+    .comparison-visual.is-dragging .curtain-handle {
+      transition: none;
+    }
+
+    .curtain-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-light);
+      background: rgba(7, 9, 13, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.35);
+    }
+
+    .curtain-knob svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .curtain-badges {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      right: 20px;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .curtain-badge {
+      padding: 6px 12px;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      background: rgba(7, 9, 13, 0.68);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(245, 242, 235, 0.16);
+      color: rgba(245, 242, 235, 0.82);
+    }
+
+    .curtain-badge--gold {
+      border-color: var(--gold-hairline-strong);
+      color: var(--gold-light);
+    }
+
+    .comparison-caption {
+      position: absolute;
+      left: 26px;
+      right: 26px;
+      bottom: 24px;
+      z-index: 3;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(245, 242, 235, 0.18);
+      pointer-events: none;
+    }
+
+    .caption-mode {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--ivory);
+    }
+
+    .caption-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .comparison-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .comparison-intro {
+      font-size: 0.96rem;
+      color: var(--muted);
+      margin-top: 16px;
+      margin-bottom: 30px;
+      max-width: 520px;
+    }
+
+    .mode-switcher {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 5px;
+      border: 1px solid var(--gold-hairline);
+      background: rgba(12, 16, 23, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      margin-bottom: 34px;
+    }
+
+    .mode-pill {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      left: 5px;
+      width: calc(50% - 5px);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(240, 212, 131, 0.1));
+      border: 1px solid var(--gold);
+      transition: transform 0.5s var(--ease-editorial);
+      pointer-events: none;
+    }
+
+    .mode-switcher[data-active="optimal"] .mode-pill {
+      transform: translateX(100%);
+    }
+
+    .mode-btn {
+      position: relative;
+      z-index: 1;
+      padding: 14px 12px;
+      text-align: center;
+      transition: color 0.35s ease;
+    }
+
+    .mode-btn-title {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.35s ease;
+    }
+
+    .mode-btn-sub {
+      display: block;
+      font-size: 0.74rem;
+      color: rgba(143, 150, 163, 0.72);
+      margin-top: 3px;
+    }
+
+    .mode-btn[aria-pressed="true"] .mode-btn-title {
+      color: var(--gold-light);
+    }
+
+    .mode-btn[aria-pressed="true"] .mode-btn-sub {
+      color: rgba(245, 242, 235, 0.88);
+    }
+
+    .metrics-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--gold-hairline);
+    }
+
+    .metric-row {
+      padding: 22px 0;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    .metric-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .metric-name {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .metric-value {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+      font-weight: 400;
+      line-height: 1;
+      color: var(--ivory);
+      font-variant-numeric: tabular-nums;
+      transition: color 0.4s ease;
+    }
+
+    .comparison-panel.is-optimal .metric-value {
+      color: var(--gold-light);
+    }
+
+    .metric-bar-track {
+      width: 100%;
+      height: 2px;
+      background-color: rgba(143, 150, 163, 0.22);
+      overflow: hidden;
+    }
+
+    .metric-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--gold-light));
+      width: 0%;
+      transition: width 0.8s var(--ease-editorial);
+    }
+
+    .metric-state-text {
+      font-size: 0.96rem;
+      font-weight: 400;
+      color: var(--ivory);
+      line-height: 1.55;
+      min-height: 2.8em;
+    }
+
+    .study-footnote {
+      margin-top: 20px;
+      font-size: 0.77rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* ===================== SCREEN 3: EVENING PLANNER ===================== */
+    .planner-section {
+      background: linear-gradient(180deg, #07090D 0%, #0A0E16 50%, #07090D 100%);
+    }
+
+    .planner-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 32px;
+      align-items: end;
+      margin-bottom: clamp(40px, 5.5vw, 64px);
+    }
+
+    .planner-lead {
+      font-size: 0.96rem;
+      color: var(--muted);
+      max-width: 440px;
+      justify-self: end;
+    }
+
+    .planner-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: clamp(26px, 4vw, 58px);
+      align-items: start;
+    }
+
+    .planner-controls {
+      background: var(--bg-elevated);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--gold-hairline);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 24px 60px rgba(0, 0, 0, 0.35);
+      padding: clamp(24px, 3.2vw, 38px);
+    }
+
+    .control-group + .control-group {
+      margin-top: 28px;
+      padding-top: 26px;
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+    }
+
+    .control-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .control-title {
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .control-hint {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .time-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .cycle-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .choice-btn {
+      padding: 13px 10px;
+      border: 1px solid rgba(143, 150, 163, 0.26);
+      background: rgba(7, 9, 13, 0.56);
+      color: rgba(245, 242, 235, 0.82);
+      font-size: 0.9rem;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease, transform 0.25s ease;
+    }
+
+    .choice-btn small {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .choice-btn:hover,
+    .choice-btn:focus-visible {
+      border-color: var(--gold-hairline-strong);
+      color: var(--ivory);
+      outline: none;
+    }
+
+    .choice-btn.is-active {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    .choice-btn.is-active small {
+      color: rgba(240, 212, 131, 0.82);
+    }
+
+    .custom-time-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 11px 16px;
+      border: 1px solid rgba(143, 150, 163, 0.24);
+      background: rgba(7, 9, 13, 0.45);
+      transition: border-color 0.3s ease;
+    }
+
+    .custom-time-row.is-active {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .custom-time-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .custom-time-input {
+      background: transparent;
+      border: none;
+      color: var(--ivory);
+      font-size: 0.95rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color-scheme: dark;
+      cursor: pointer;
+    }
+
+    .custom-time-input:focus {
+      outline: none;
+      color: var(--gold-light);
+    }
+
+    .problem-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .problem-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border: 1px solid rgba(143, 150, 163, 0.24);
+      background: rgba(7, 9, 13, 0.56);
+      text-align: left;
+      font-size: 0.9rem;
+      color: rgba(245, 242, 235, 0.84);
+      transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .problem-btn:hover,
+    .problem-btn:focus-visible {
+      border-color: var(--gold-hairline-strong);
+      color: var(--ivory);
+      outline: none;
+    }
+
+    .problem-btn.is-active {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--gold-light);
+    }
+
+    .problem-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid var(--muted);
+      flex-shrink: 0;
+      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .problem-btn.is-active .problem-dot {
+      background-color: var(--gold-light);
+      border-color: var(--gold-light);
+      box-shadow: 0 0 10px rgba(240, 212, 131, 0.65);
+    }
+
+    .protocol-box {
+      margin-top: 26px;
+      padding: 20px 22px;
+      border-left: 2px solid var(--gold);
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.11), rgba(212, 175, 55, 0.01));
+    }
+
+    .protocol-eyebrow {
+      font-size: 0.69rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .protocol-text {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: rgba(245, 242, 235, 0.88);
+    }
+
+    /* Timeline column */
+    .timeline-shell {
+      border: 1px solid var(--gold-hairline);
+      background: rgba(12, 16, 23, 0.68);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 24px 60px rgba(0, 0, 0, 0.35);
+      padding: clamp(24px, 3.2vw, 40px);
+    }
+
+    .timeline-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .timeline-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(1.7rem, 2.6vw, 2.25rem);
+      font-weight: 400;
+      color: var(--ivory);
+    }
+
+    .timeline-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .progress-readout {
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .reset-btn {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .reset-btn:hover {
+      color: var(--ivory);
+      border-bottom-color: var(--gold);
+    }
+
+    .timeline-progress-track {
+      width: 100%;
+      height: 2px;
+      background: rgba(143, 150, 163, 0.2);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .timeline-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--gold-light));
+      transition: width 0.45s var(--ease-editorial);
+    }
+
+    .timeline-complete-banner {
+      display: none;
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      border: 1px solid var(--gold);
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .timeline-complete-banner.is-visible {
+      display: block;
+    }
+
+    .timeline-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 78px 1fr 26px;
+      align-items: start;
+      gap: 16px;
+      padding: 18px 20px;
+      border: 1px solid rgba(143, 150, 163, 0.2);
+      background: rgba(7, 9, 13, 0.56);
+      cursor: pointer;
+      transition: border-color 0.35s ease, background-color 0.35s ease, transform 0.35s var(--ease-editorial);
+      user-select: none;
+    }
+
+    .timeline-item:hover {
+      border-color: var(--gold-hairline-strong);
+      transform: translateX(4px);
+    }
+
+    .timeline-item.is-done {
+      border-color: rgba(212, 175, 55, 0.48);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .timeline-time {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--gold-light);
+      font-variant-numeric: tabular-nums;
+      padding-top: 2px;
+    }
+
+    .timeline-body-title {
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--ivory);
+      margin-bottom: 4px;
+      transition: color 0.3s ease;
+    }
+
+    .timeline-item.is-done .timeline-body-title {
+      color: rgba(245, 242, 235, 0.58);
+      text-decoration: line-through;
+      text-decoration-color: var(--gold);
+    }
+
+    .timeline-body-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .timeline-check {
+      width: 24px;
+      height: 24px;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .timeline-item.is-done .timeline-check {
+      background-color: var(--gold);
+      border-color: var(--gold-light);
+    }
+
+    .timeline-check svg {
+      width: 13px;
+      height: 13px;
+      stroke: var(--bg-obsidian);
+      stroke-width: 2.3;
+      fill: none;
+      opacity: 0;
+      transform: scale(0.7);
+      transition: opacity 0.25s ease, transform 0.25s var(--ease-editorial);
+    }
+
+    .timeline-item.is-done .timeline-check svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .timeline-footer-bar {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .sleep-window-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .copy-plan-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border: 1px solid var(--gold-hairline-strong);
+      background: rgba(212, 175, 55, 0.08);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .copy-plan-btn:hover,
+    .copy-plan-btn:focus-visible {
+      background: var(--gold);
+      color: var(--bg-obsidian);
+      border-color: var(--gold-light);
+      outline: none;
+    }
+
+    .copy-plan-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* ===================== SCREEN 4: 4 PILLARS GALLERY ===================== */
+    .pillars-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: clamp(42px, 5.5vw, 68px);
+      flex-wrap: wrap;
+    }
+
+    .pillars-sub {
+      font-size: 0.94rem;
+      color: var(--muted);
+      max-width: 390px;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(16px, 2vw, 24px);
+      align-items: start;
+    }
+
+    .pillar-card {
+      position: relative;
+      aspect-ratio: 3 / 4.5;
+      overflow: hidden;
+      border: 1px solid var(--gold-hairline);
+      background-color: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(20px, 2.2vw, 28px);
+      transition: border-color 0.45s ease, box-shadow 0.45s ease, transform 0.45s var(--ease-editorial);
+    }
+
+    .pillar-card:hover {
+      border-color: var(--gold-hairline-strong);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.55), 0 0 28px rgba(212, 175, 55, 0.08);
+      transform: translateY(-4px);
+    }
+
+    .pillar-card:nth-child(2),
+    .pillar-card:nth-child(4) {
+      margin-top: 32px;
+    }
+
+    .pillar-photo {
+      position: absolute;
+      inset: -6% 0;
+      width: 100%;
+      height: 112%;
+      object-fit: cover;
+      filter: brightness(0.7) contrast(1.06) saturate(0.84);
+      transition: transform 0.9s var(--ease-editorial), filter 0.7s ease;
+      will-change: transform;
+    }
+
+    .pillar-card:hover .pillar-photo {
+      transform: scale(1.07);
+      filter: brightness(0.82) contrast(1.08) saturate(0.96);
+    }
+
+    .pillar-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 9, 13, 0.45) 0%, rgba(7, 9, 13, 0.22) 38%, rgba(7, 9, 13, 0.95) 100%);
+      pointer-events: none;
+    }
+
+    .pillar-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pillar-tag {
+      font-size: 0.64rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      padding: 5px 10px;
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      background: rgba(7, 9, 13, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .pillar-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .pillar-num {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 3.4vw, 3.3rem);
+      font-weight: 300;
+      line-height: 0.9;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .pillar-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 2vw, 1.85rem);
+      font-weight: 400;
+      line-height: 1.12;
+      color: var(--ivory);
+      margin-bottom: 10px;
+    }
+
+    .pillar-desc {
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: rgba(245, 242, 235, 0.78);
+    }
+
+    /* ===================== FOOTER ===================== */
+    .site-footer {
+      border-top: 1px solid var(--gold-hairline);
+      padding: 38px 0 46px;
+      background-color: #05070A;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-project {
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .footer-author {
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: var(--ivory);
+    }
+
+    .footer-author span {
+      color: var(--gold-light);
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 120;
+      padding: 13px 24px;
+      border: 1px solid var(--gold);
+      background: rgba(7, 9, 13, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s var(--ease-editorial);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 1080px) {
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stat + .hero-stat {
+        border-left: none;
+        border-top: 1px solid rgba(212, 175, 55, 0.18);
+      }
+
+      .comparison-grid,
+      .planner-layout,
+      .planner-header {
+        grid-template-columns: 1fr;
+      }
+
+      .planner-lead {
+        justify-self: start;
+      }
+
+      .comparison-visual {
+        min-height: 420px;
+      }
+
+      .pillars-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .pillar-card:nth-child(2),
+      .pillar-card:nth-child(4) {
+        margin-top: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .site-header {
+        padding: 16px 0;
+      }
+
+      .brand-mark {
+        font-size: 0.7rem;
+        letter-spacing: 0.16em;
+      }
+
+      .site-nav {
+        gap: 14px;
+      }
+
+      .nav-link {
+        font-size: 0.67rem;
+        letter-spacing: 0.1em;
+      }
+
+      .hero-eyebrow {
+        font-size: 0.65rem;
+        letter-spacing: 0.18em;
+        gap: 10px;
+      }
+
+      .hero-eyebrow::before,
+      .hero-eyebrow::after {
+        width: 14px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .btn-gold,
+      .btn-ghost {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .comparison-visual {
+        min-height: 340px;
+      }
+
+      .comparison-caption {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .timeline-item {
+        grid-template-columns: 64px 1fr 24px;
+        gap: 12px;
+        padding: 16px 14px;
+      }
+
+      .timeline-time {
+        font-size: 1.45rem;
+      }
+
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pillar-card {
+        aspect-ratio: 4 / 4.8;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .hero-orbit {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Minimalist Transparent Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>СОН И РАЗУМ</span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="#effect" class="nav-link" data-section="effect">Эффект сна</a>
+        <a href="#planner" class="nav-link" data-section="planner">Мой план</a>
+        <a href="#guide" class="nav-link" data-section="guide">Гид</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- SCREEN 1: CINEMATIC HERO -->
+    <section class="hero" aria-label="Главный экран">
+      <div class="hero-media">
+        <video
+          class="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1920&q=85"
+        >
+          <source src="https://videos.pexels.com/video-files/857195/857195-hd_1280_720_25fps.mp4" type="video/mp4">
+        </video>
+        <div class="hero-vignette"></div>
+      </div>
+
+      <!-- Subtle geometric gold orbital framing -->
+      <svg class="hero-orbit" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+        <circle cx="300" cy="300" r="248" stroke="#D4AF37" stroke-width="0.7" stroke-dasharray="4 8"/>
+        <circle cx="300" cy="300" r="190" stroke="#F0D483" stroke-width="0.5" opacity="0.6"/>
+        <circle cx="300" cy="52" r="3" fill="#F0D483"/>
+        <circle cx="490" cy="300" r="2.5" fill="#D4AF37"/>
+      </svg>
+
+      <div class="container hero-content">
+        <p class="hero-eyebrow">ИНДИВИДУАЛЬНЫЙ ПРОЕКТ • 10 КЛАСС</p>
+        <h1 class="hero-title">Сон и <em>Разум</em></h1>
+        <p class="hero-subtitle">
+          Интерактивный гид, который помогает старшеклассникам вернуть концентрацию,
+          высыпаться перед школой и поднять успеваемость.
+        </p>
+        <div class="hero-actions">
+          <a href="#planner" class="btn-gold">
+            <span>Собрать свой план сна</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M12 5v14M6 13l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#effect" class="btn-ghost">Сравнить эффект сна</a>
+        </div>
+      </div>
+
+      <!-- Authoritative key project metrics ribbon -->
+      <div class="container hero-ribbon">
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-num">8–10 ч</span>
+            <span class="hero-stat-label">Физиологическая норма сна<br>подростков (AASM)</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">+13,4 %</span>
+            <span class="hero-stat-label">Рост точности внимания<br>по пробе Бурдона</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">+0,8</span>
+            <span class="hero-stat-label">Разница в среднем балле<br>среди учеников 10 класса</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- SCREEN 2: INTERACTIVE DRAGGABLE COMPARISON -->
+    <section class="section" id="effect" aria-labelledby="effect-title">
+      <div class="container">
+        <div class="comparison-grid">
+          <div class="comparison-visual reveal" id="comparisonVisual" role="slider" aria-label="Сравнение режимов сна: потяните шторку влево или вправо" aria-valuemin="0" aria-valuemax="100" aria-valuenow="18" tabindex="0">
+            <img
+              class="comparison-photo comparison-photo--deprived"
+              src="https://images.pexels.com/photos/13723926/pexels-photo-13723926.jpeg?auto=compress&cs=tinysrgb&w=1600"
+              alt="Поздний вечер за учебниками при тусклом свете настольной лампы"
+              loading="lazy"
+            >
+            <div class="comparison-reveal-layer" id="comparisonRevealLayer">
+              <img
+                class="comparison-photo comparison-photo--optimal"
+                src="https://images.pexels.com/photos/29607492/pexels-photo-29607492.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                alt="Чистый золотой рассвет и ясное утро после полноценного сна"
+                loading="lazy"
+              >
+            </div>
+            <div class="comparison-photo-overlay"></div>
+
+            <div class="curtain-badges" aria-hidden="true">
+              <span class="curtain-badge">Недосып • &lt; 6,5 ч</span>
+              <span class="curtain-badge curtain-badge--gold">Норма • 8–9 ч</span>
+            </div>
+
+            <div class="curtain-handle" id="curtainHandle" aria-hidden="true">
+              <div class="curtain-knob">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M9 7l-5 5 5 5M15 7l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="comparison-caption">
+              <div class="caption-mode" id="captionMode">5 часов сна: хронический дефицит</div>
+              <div class="caption-tag" id="captionTag">Потяните шторку ↔</div>
+            </div>
+          </div>
+
+          <div class="comparison-panel reveal" id="comparisonPanel">
+            <div class="section-label">Эффект сна • Данные 10 класса</div>
+            <h2 class="section-heading" id="effect-title">
+              5 часов сна <em>vs</em> 8,5 часов
+            </h2>
+            <p class="comparison-intro">
+              Потяните золотую шторку на фото или переключите режим ниже — сравните точность внимания
+              по корректурной пробе Бурдона и реальную успеваемость старшеклассников.
+            </p>
+
+            <div class="mode-switcher" id="modeSwitcher" data-active="deprived" role="group" aria-label="Режим продолжительности сна">
+              <div class="mode-pill" aria-hidden="true"></div>
+              <button type="button" class="mode-btn" id="btnDeprived" data-mode="deprived" aria-pressed="true">
+                <span class="mode-btn-title">Недосып</span>
+                <span class="mode-btn-sub">&lt; 6,5 ч в сутки</span>
+              </button>
+              <button type="button" class="mode-btn" id="btnOptimal" data-mode="optimal" aria-pressed="false">
+                <span class="mode-btn-title">Норма</span>
+                <span class="mode-btn-sub">8–9 ч в сутки</span>
+              </button>
+            </div>
+
+            <div class="metrics-list">
+              <div class="metric-row">
+                <div class="metric-top">
+                  <span class="metric-name">Точность внимания (проба Бурдона)</span>
+                  <span class="metric-value" id="metricAttention">81,4 %</span>
+                </div>
+                <div class="metric-bar-track">
+                  <div class="metric-bar-fill" id="barAttention" style="width: 81.4%;"></div>
+                </div>
+              </div>
+
+              <div class="metric-row">
+                <div class="metric-top">
+                  <span class="metric-name">Средний балл в школе</span>
+                  <span class="metric-value" id="metricGpa">3,8</span>
+                </div>
+                <div class="metric-bar-track">
+                  <div class="metric-bar-fill" id="barGpa" style="width: 76%;"></div>
+                </div>
+              </div>
+
+              <div class="metric-row">
+                <div class="metric-top">
+                  <span class="metric-name">Запоминание и 1-й урок</span>
+                </div>
+                <p class="metric-state-text" id="metricState">
+                  Рассеянность на первых двух уроках, формулы и даты требуют в 1,5–2 раза больше повторений.
+                </p>
+              </div>
+            </div>
+
+            <p class="study-footnote">
+              Опрос и тестирование 30 учеников 10 класса: 76,7 % спят меньше 7 часов в учебные дни.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- SCREEN 3: INTERACTIVE EVENING PLANNER -->
+    <section class="section planner-section" id="planner" aria-labelledby="planner-title">
+      <div class="container">
+        <div class="planner-header reveal">
+          <div>
+            <div class="section-label">Практический инструмент</div>
+            <h2 class="section-heading" id="planner-title">
+              Конструктор <em>вечернего плана</em>
+            </h2>
+          </div>
+          <p class="planner-lead">
+            Задайте подъём в школу, длительность сна по 90-минутным циклам и вашу главную помеху —
+            гид соберёт точное расписание вечера, которое можно отметить галочками или скопировать в заметки.
+          </p>
+        </div>
+
+        <div class="planner-layout">
+          <!-- Controls -->
+          <div class="planner-controls reveal">
+            <div class="control-group">
+              <div class="control-step">
+                <span class="control-title">01. Подъём в школу</span>
+                <span class="control-hint">Выберите или задайте</span>
+              </div>
+              <div class="time-options" id="wakePresetGroup" role="group" aria-label="Быстрый выбор времени подъёма">
+                <button type="button" class="choice-btn is-active" data-wake="06:30">06:30</button>
+                <button type="button" class="choice-btn" data-wake="07:00">07:00</button>
+                <button type="button" class="choice-btn" data-wake="07:30">07:30</button>
+              </div>
+              <label class="custom-time-row" id="customTimeRow" for="customWakeInput">
+                <span class="custom-time-label">Своё время подъёма</span>
+                <input type="time" id="customWakeInput" class="custom-time-input" value="06:30" aria-label="Своё время подъёма">
+              </label>
+            </div>
+
+            <div class="control-group">
+              <div class="control-step">
+                <span class="control-title">02. Цель по циклам сна</span>
+                <span class="control-hint">90 мин × циклы</span>
+              </div>
+              <div class="cycle-options" id="cycleGroup" role="group" aria-label="Количество 90-минутных циклов сна">
+                <button type="button" class="choice-btn is-active" data-cycles="6">
+                  6 циклов • 9 ч
+                  <small>Идеально (норма AASM)</small>
+                </button>
+                <button type="button" class="choice-btn" data-cycles="5">
+                  5 циклов • 7,5 ч
+                  <small>Рабочий минимум</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-step">
+                <span class="control-title">03. Главная помеха</span>
+                <span class="control-hint">Подберём протокол</span>
+              </div>
+              <div class="problem-options" id="problemGroup" role="group" aria-label="Выбор главной проблемы со сном">
+                <button type="button" class="problem-btn is-active" data-problem="phone">
+                  <span>Залипаю в телефон перед сном</span>
+                  <span class="problem-dot" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="problem-btn" data-problem="insomnia">
+                  <span>Долго не могу уснуть</span>
+                  <span class="problem-dot" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="problem-btn" data-problem="weekend">
+                  <span>Сбит режим на выходных</span>
+                  <span class="problem-dot" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="protocol-box" aria-live="polite">
+              <div class="protocol-eyebrow" id="protocolTitle">Персональный совет • Смартфон</div>
+              <p class="protocol-text" id="protocolText"></p>
+            </div>
+          </div>
+
+          <!-- Generated Timeline -->
+          <div class="timeline-shell reveal">
+            <div class="timeline-head">
+              <h3 class="timeline-heading" id="timelineHeading">Ваш вечерний таймлайн</h3>
+              <div class="timeline-meta">
+                <span class="progress-readout" id="progressReadout">0 / 4 выполнено</span>
+                <button type="button" class="reset-btn" id="resetChecksBtn">Сбросить</button>
+              </div>
+            </div>
+
+            <div class="timeline-progress-track" aria-hidden="true">
+              <div class="timeline-progress-fill" id="timelineProgressFill"></div>
+            </div>
+
+            <div class="timeline-complete-banner" id="timelineCompleteBanner" role="status">
+              Вечерний протокол выполнен — режим сна восстановлен
+            </div>
+
+            <div class="timeline-list" id="timelineList" role="list">
+              <!-- Populated dynamically via JS -->
+            </div>
+
+            <div class="timeline-footer-bar">
+              <span class="sleep-window-note" id="sleepWindowNote">Чистый сон: 9 ч 00 мин (6 циклов + 15 мин на засыпание)</span>
+              <button type="button" class="copy-plan-btn" id="copyPlanBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="1"/>
+                  <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>
+                </svg>
+                <span>Скопировать план</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- SCREEN 4: EDITORIAL PHOTO GALLERY -->
+    <section class="section" id="guide" aria-labelledby="guide-title">
+      <div class="container">
+        <div class="pillars-head reveal">
+          <div>
+            <div class="section-label">Научная основа</div>
+            <h2 class="section-heading" id="guide-title">
+              4 опоры <em>здорового сна</em>
+            </h2>
+          </div>
+          <p class="pillars-sub">
+            Четыре физиологических правила, на которых строится глубокое восстановление мозга и устойчивая концентрация на уроках.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card reveal">
+            <img
+              class="pillar-photo js-parallax"
+              src="https://images.pexels.com/photos/19134921/pexels-photo-19134921.jpeg?auto=compress&cs=tinysrgb&w=1600"
+              alt="Тёплый приглушённый свет лампы в тёмной библиотеке"
+              loading="lazy"
+            >
+            <div class="pillar-gradient"></div>
+            <div class="pillar-top">
+              <span class="pillar-tag">Свет</span>
+            </div>
+            <div class="pillar-content">
+              <div class="pillar-num">01</div>
+              <h3 class="pillar-title">Свет и мелатонин</h3>
+              <p class="pillar-desc">
+                Яркий синий спектр экранов тормозит выработку мелатонина на 1–2 часа. Тёплый рассеянный свет вечером и солнце утром синхронизируют биологические часы.
+              </p>
+            </div>
+          </article>
+
+          <article class="pillar-card reveal">
+            <img
+              class="pillar-photo js-parallax"
+              src="https://images.pexels.com/photos/1252890/pexels-photo-1252890.jpeg?auto=compress&cs=tinysrgb&w=1600"
+              alt="Глубокое ночное звёздное небо"
+              loading="lazy"
+            >
+            <div class="pillar-gradient"></div>
+            <div class="pillar-top">
+              <span class="pillar-tag">Биоритм</span>
+            </div>
+            <div class="pillar-content">
+              <div class="pillar-num">02</div>
+              <h3 class="pillar-title">Ритм 90 минут</h3>
+              <p class="pillar-desc">
+                Сон идёт циклами примерно по 90 минут: медленный восстанавливает тело, REM закрепляет память. Подъём на границе цикла даёт ясность без тяжести в голове.
+              </p>
+            </div>
+          </article>
+
+          <article class="pillar-card reveal">
+            <img
+              class="pillar-photo js-parallax"
+              src="https://images.pexels.com/photos/9911439/pexels-photo-9911439.jpeg?auto=compress&cs=tinysrgb&w=1600"
+              alt="Спокойная тёмная минималистичная спальня"
+              loading="lazy"
+            >
+            <div class="pillar-gradient"></div>
+            <div class="pillar-top">
+              <span class="pillar-tag">Среда</span>
+            </div>
+            <div class="pillar-content">
+              <div class="pillar-num">03</div>
+              <h3 class="pillar-title">Тишина и прохлада</h3>
+              <p class="pillar-desc">
+                Для засыпания температура тела должна слегка снизиться. Проветренная комната 18–19 °C и плотные шторы ускоряют переход в глубокую фазу сна.
+              </p>
+            </div>
+          </article>
+
+          <article class="pillar-card reveal">
+            <img
+              class="pillar-photo js-parallax"
+              src="https://images.pexels.com/photos/15276834/pexels-photo-15276834.jpeg?auto=compress&cs=tinysrgb&w=1600"
+              alt="Чашка кофе в глубокой кинематографичной тени"
+              loading="lazy"
+            >
+            <div class="pillar-gradient"></div>
+            <div class="pillar-top">
+              <span class="pillar-tag">Биохимия</span>
+            </div>
+            <div class="pillar-content">
+              <div class="pillar-num">04</div>
+              <h3 class="pillar-title">Граница кофеина</h3>
+              <p class="pillar-desc">
+                Кофеин блокирует рецепторы аденозина и остаётся в крови 6–8 часов. Отказ от кофе, энергетиков и крепкого чая после 15:00 сохраняет глубину ночного сна.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-project">Индивидуальный проект • 10 класс</p>
+      <p class="footer-author">Выполнил: <span>Осипян Арутюн</span></p>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">План скопирован в буфер обмена</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ===================== 1. HEADER GLASS, PROGRESS BAR & ACTIVE NAV ===================== */
+      const header = document.getElementById('siteHeader');
+      const progressBar = document.getElementById('scrollProgressBar');
+      const navLinks = document.querySelectorAll('.nav-link[data-section]');
+      const trackedSections = ['effect', 'planner', 'guide']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      function updateScrollUI() {
+        const y = window.scrollY;
+        if (header) header.classList.toggle('is-scrolled', y > 36);
+
+        if (progressBar) {
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0;
+          progressBar.style.width = pct.toFixed(1) + '%';
+        }
+
+        let currentId = '';
+        const offset = window.innerHeight * 0.35;
+        trackedSections.forEach((sec) => {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= offset && rect.bottom > 120) {
+            currentId = sec.id;
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.toggle('is-active', link.getAttribute('data-section') === currentId);
+        });
+      }
+
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      /* ===================== 2. SCROLL REVEAL ===================== */
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -36px 0px' }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      /* ===================== 3. SUBTLE PARALLAX ON GALLERY PHOTOS ===================== */
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const parallaxEls = document.querySelectorAll('.js-parallax');
+      let parallaxRaf = null;
+
+      function applyParallax() {
+        parallaxRaf = null;
+        if (prefersReducedMotion || window.innerWidth < 768) return;
+        const vh = window.innerHeight;
+        parallaxEls.forEach((img) => {
+          const parent = img.parentElement;
+          if (!parent) return;
+          const rect = parent.getBoundingClientRect();
+          if (rect.bottom < -60 || rect.top > vh + 60) return;
+          const progress = (rect.top + rect.height / 2 - vh / 2) / vh;
+          const shift = Math.max(-18, Math.min(18, progress * -22));
+          img.style.transform = 'translate3d(0, ' + shift.toFixed(1) + 'px, 0)';
+        });
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!parallaxRaf && !prefersReducedMotion) {
+          parallaxRaf = window.requestAnimationFrame(applyParallax);
+        }
+      }, { passive: true });
+
+      /* ===================== 4. DRAGGABLE BEFORE/AFTER + COMPARISON SWITCH ===================== */
+      const comparisonData = {
+        deprived: {
+          attention: 81.4,
+          gpa: 3.8,
+          state: 'Рассеянность на первых двух уроках, формулы и даты требуют в 1,5–2 раза больше повторений.',
+          captionMode: '5 часов сна: хронический дефицит',
+          captionTag: 'Потяните шторку ↔',
+          splitPct: 82
+        },
+        optimal: {
+          attention: 94.8,
+          gpa: 4.6,
+          state: 'Ясная голова уже на 1-м уроке, быстрое схватывание нового материала и ровная концентрация до конца дня.',
+          captionMode: '8,5 часов сна: полное восстановление',
+          captionTag: 'Целевая норма',
+          splitPct: 18
+        }
+      };
+
+      const modeSwitcher = document.getElementById('modeSwitcher');
+      const comparisonVisual = document.getElementById('comparisonVisual');
+      const comparisonRevealLayer = document.getElementById('comparisonRevealLayer');
+      const curtainHandle = document.getElementById('curtainHandle');
+      const comparisonPanel = document.getElementById('comparisonPanel');
+      const btnDeprived = document.getElementById('btnDeprived');
+      const btnOptimal = document.getElementById('btnOptimal');
+      const metricAttention = document.getElementById('metricAttention');
+      const metricGpa = document.getElementById('metricGpa');
+      const metricState = document.getElementById('metricState');
+      const barAttention = document.getElementById('barAttention');
+      const barGpa = document.getElementById('barGpa');
+      const captionMode = document.getElementById('captionMode');
+      const captionTag = document.getElementById('captionTag');
+
+      let currentMode = 'deprived';
+      let currentSplit = 82;
+      let currentAttVal = comparisonData.deprived.attention;
+      let currentGpaVal = comparisonData.deprived.gpa;
+      let animFrameId = null;
+      let isDragging = false;
+
+      function formatRuNumber(val, decimals) {
+        return val.toFixed(decimals).replace('.', ',');
+      }
+
+      function setCurtainPosition(pct) {
+        const clamped = Math.max(6, Math.min(94, pct));
+        currentSplit = clamped;
+        comparisonRevealLayer.style.clipPath = 'inset(0 0 0 ' + clamped.toFixed(1) + '%)';
+        curtainHandle.style.left = clamped.toFixed(1) + '%';
+        comparisonVisual.setAttribute('aria-valuenow', String(Math.round(100 - clamped)));
+      }
+
+      function animateNumbers(targetAtt, targetGpa) {
+        if (animFrameId) cancelAnimationFrame(animFrameId);
+        const startAtt = currentAttVal;
+        const startGpa = currentGpaVal;
+        const duration = prefersReducedMotion ? 0 : 580;
+        const startTime = performance.now();
+
+        function tick(now) {
+          const t = duration === 0 ? 1 : Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const att = startAtt + (targetAtt - startAtt) * eased;
+          const gpa = startGpa + (targetGpa - startGpa) * eased;
+
+          if (metricAttention) metricAttention.textContent = formatRuNumber(att, 1) + ' %';
+          if (metricGpa) metricGpa.textContent = formatRuNumber(gpa, 1);
+
+          if (t < 1) {
+            animFrameId = requestAnimationFrame(tick);
+          } else {
+            currentAttVal = targetAtt;
+            currentGpaVal = targetGpa;
+            animFrameId = null;
+          }
+        }
+        animFrameId = requestAnimationFrame(tick);
+      }
+
+      function setComparisonMode(mode, syncCurtain) {
+        if (!comparisonData[mode]) return;
+        const modeChanged = mode !== currentMode;
+        currentMode = mode;
+        const data = comparisonData[mode];
+        const isOptimal = mode === 'optimal';
+
+        if (syncCurtain) {
+          setCurtainPosition(data.splitPct);
+        }
+
+        if (!modeChanged) return;
+
+        modeSwitcher.setAttribute('data-active', mode);
+        btnDeprived.setAttribute('aria-pressed', String(!isOptimal));
+        btnOptimal.setAttribute('aria-pressed', String(isOptimal));
+        comparisonPanel.classList.toggle('is-optimal', isOptimal);
+
+        captionMode.textContent = data.captionMode;
+        captionTag.textContent = data.captionTag;
+        metricState.textContent = data.state;
+
+        barAttention.style.width = data.attention + '%';
+        barGpa.style.width = (data.gpa / 5) * 100 + '%';
+
+        animateNumbers(data.attention, data.gpa);
+      }
+
+      function handleCurtainPointer(clientX) {
+        const rect = comparisonVisual.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        const pct = ((clientX - rect.left) / rect.width) * 100;
+        setCurtainPosition(pct);
+        setComparisonMode(pct < 50 ? 'optimal' : 'deprived', false);
+      }
+
+      comparisonVisual.addEventListener('pointerdown', function (ev) {
+        isDragging = true;
+        comparisonVisual.classList.add('is-dragging');
+        if (comparisonVisual.setPointerCapture) {
+          try { comparisonVisual.setPointerCapture(ev.pointerId); } catch (e) {}
+        }
+        handleCurtainPointer(ev.clientX);
+      });
+
+      comparisonVisual.addEventListener('pointermove', function (ev) {
+        if (!isDragging) return;
+        handleCurtainPointer(ev.clientX);
+      });
+
+      function endDrag() {
+        if (!isDragging) return;
+        isDragging = false;
+        comparisonVisual.classList.remove('is-dragging');
+      }
+
+      comparisonVisual.addEventListener('pointerup', endDrag);
+      comparisonVisual.addEventListener('pointercancel', endDrag);
+
+      comparisonVisual.addEventListener('keydown', function (ev) {
+        if (ev.key === 'ArrowLeft') {
+          ev.preventDefault();
+          const next = currentSplit - 12;
+          setCurtainPosition(next);
+          setComparisonMode(next < 50 ? 'optimal' : 'deprived', false);
+        } else if (ev.key === 'ArrowRight') {
+          ev.preventDefault();
+          const next = currentSplit + 12;
+          setCurtainPosition(next);
+          setComparisonMode(next < 50 ? 'optimal' : 'deprived', false);
+        }
+      });
+
+      btnDeprived.addEventListener('click', function () { setComparisonMode('deprived', true); });
+      btnOptimal.addEventListener('click', function () { setComparisonMode('optimal', true); });
+
+      /* ===================== 5. EVENING PLANNER + EXACT 90-MIN CYCLES + COPY ===================== */
+      const STORAGE_KEY = 'son_i_razum_planner_v2';
+
+      const problemConfigs = {
+        phone: {
+          label: 'Персональный совет • Смартфон',
+          advice: 'Уберите зарядку подальше от кровати — например, на письменный стол. Когда телефон вне досягаемости вытянутой руки, импульс «проверить ленту на 5 минут» исчезает уже на третий вечер.',
+          step1Title: 'Убрать экран и включить «Не беспокоить»',
+          step1Desc: 'Поставьте телефон на зарядку в другом конце комнаты, чтобы синий свет не блокировал мелатонин.',
+          step2Title: 'Проветрить комнату до 18–19 °C',
+          step2Desc: 'Откройте окно на 10 минут и переключитесь на тёплый приглушённый свет настольной лампы.',
+          step3Title: 'Отбой по 90-минутному циклу',
+          step3Desc: 'Ложитесь в кровать с запасом 15 минут на засыпание — так мозг мягко войдёт в первый глубокий цикл.',
+          step4Title: 'Лёгкий подъём и дневной свет',
+          step4Desc: 'Откройте шторы в первые 10 минут после будильника, чтобы сразу остановить выработку мелатонина.'
+        },
+        insomnia: {
+          label: 'Персональный совет • Засыпание',
+          advice: 'Запишите на листок 3 дела на завтра за час до сна — это разгружает рабочую память. В кровати попробуйте дыхание 4–7–8 (вдох 4 сек, задержка 7 сек, плавный выдох 8 сек): пульс замедляется за 2 минуты.',
+          step1Title: 'Выгрузить мысли и убрать экраны',
+          step1Desc: 'Закройте учебники и соцсети, выпишите на бумагу задачи на завтра, чтобы не прокручивать их в темноте.',
+          step2Title: 'Проветрить спальню и тёплый душ',
+          step2Desc: 'Охладите комнату до 18–19 °C. После тёплого душа температура тела плавно падает — это естественный сигнал ко сну.',
+          step3Title: 'Отбой и дыхание 4–7–8',
+          step3Desc: 'Сделайте 4 спокойных дыхательных цикла в полной темноте — вход в первый 90-минутный цикл сна.',
+          step4Title: 'Лёгкий подъём без «ещё 5 минут»',
+          step4Desc: 'Вставайте с первым звонком: повторный будильник рвёт фазу сна и вызывает утреннюю разбитость.'
+        },
+        weekend: {
+          label: 'Персональный совет • Режим выходных',
+          advice: 'Сдвиг подъёма в субботу и воскресенье больше чем на 1,5 часа создаёт «социальный джетлаг» — в понедельник организм чувствует себя так, будто вы сменили часовой пояс. Держите разницу в пределах 60–90 минут.',
+          step1Title: 'Завершить дела и убрать экран',
+          step1Desc: 'Зафиксируйте единое вечернее время отключения экранов в будни и выходные с допуском не более часа.',
+          step2Title: 'Проветрить комнату до 18–19 °C',
+          step2Desc: 'Приглушите верхний свет и подготовьте вещи на утро, чтобы вечерний ритуал стал предсказуемым якорем.',
+          step3Title: 'Отбой по 90-минутному циклу',
+          step3Desc: 'Стабильное время отбоя закрепляет циркадный ритм — уже через 7 дней засыпать станет заметно проще.',
+          step4Title: 'Стабильный подъём в школу',
+          step4Desc: 'Стакан воды и естественный свет у окна сразу задают точный отсчёт ваших биологических часов на день.'
+        }
+      };
+
+      let plannerState = {
+        wakeTime: '06:30',
+        cycles: 6,
+        problem: 'phone',
+        doneSteps: [false, false, false, false]
+      };
+
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.wakeTime === 'string' && /^\d{2}:\d{2}$/.test(parsed.wakeTime)) {
+            plannerState.wakeTime = parsed.wakeTime;
+          }
+          if (parsed && (parsed.cycles === 5 || parsed.cycles === 6)) {
+            plannerState.cycles = parsed.cycles;
+          }
+          if (parsed && problemConfigs[parsed.problem]) {
+            plannerState.problem = parsed.problem;
+          }
+          if (parsed && Array.isArray(parsed.doneSteps) && parsed.doneSteps.length === 4) {
+            plannerState.doneSteps = parsed.doneSteps.map(Boolean);
+          }
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(plannerState));
+        } catch (e) {}
+      }
+
+      function shiftTime(timeStr, deltaMinutes) {
+        const parts = timeStr.split(':');
+        const h = parseInt(parts[0], 10);
+        const m = parseInt(parts[1], 10);
+        if (Number.isNaN(h) || Number.isNaN(m)) return '21:15';
+        let total = (h * 60 + m + deltaMinutes) % 1440;
+        if (total < 0) total += 1440;
+        const hh = String(Math.floor(total / 60)).padStart(2, '0');
+        const mm = String(total % 60).padStart(2, '0');
+        return hh + ':' + mm;
+      }
+
+      const wakeBtns = document.querySelectorAll('#wakePresetGroup .choice-btn');
+      const cycleBtns = document.querySelectorAll('#cycleGroup .choice-btn');
+      const customWakeInput = document.getElementById('customWakeInput');
+      const customTimeRow = document.getElementById('customTimeRow');
+      const problemBtns = document.querySelectorAll('#problemGroup .problem-btn');
+      const protocolTitle = document.getElementById('protocolTitle');
+      const protocolText = document.getElementById('protocolText');
+      const timelineList = document.getElementById('timelineList');
+      const progressReadout = document.getElementById('progressReadout');
+      const timelineProgressFill = document.getElementById('timelineProgressFill');
+      const timelineCompleteBanner = document.getElementById('timelineCompleteBanner');
+      const sleepWindowNote = document.getElementById('sleepWindowNote');
+      const resetChecksBtn = document.getElementById('resetChecksBtn');
+      const copyPlanBtn = document.getElementById('copyPlanBtn');
+      const toastEl = document.getElementById('toast');
+
+      let latestSteps = [];
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-visible');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('is-visible');
+        }, 2400);
+      }
+
+      function renderPlanner() {
+        const wake = plannerState.wakeTime;
+        const cycles = plannerState.cycles;
+        const cfg = problemConfigs[plannerState.problem] || problemConfigs.phone;
+
+        let matchedPreset = false;
+        wakeBtns.forEach((btn) => {
+          const isMatch = btn.getAttribute('data-wake') === wake;
+          btn.classList.toggle('is-active', isMatch);
+          if (isMatch) matchedPreset = true;
+        });
+        customWakeInput.value = wake;
+        customTimeRow.classList.toggle('is-active', !matchedPreset);
+
+        cycleBtns.forEach((btn) => {
+          btn.classList.toggle('is-active', Number(btn.getAttribute('data-cycles')) === cycles);
+        });
+
+        problemBtns.forEach((btn) => {
+          btn.classList.toggle('is-active', btn.getAttribute('data-problem') === plannerState.problem);
+        });
+
+        protocolTitle.textContent = cfg.label;
+        protocolText.textContent = cfg.advice;
+
+        // Exact 90-minute cycles + 15 min fall-asleep latency
+        const sleepMinutes = cycles * 90;
+        const bedOffset = -(sleepMinutes + 15);
+        const airOffset = bedOffset - 30;
+        const screenOffset = bedOffset - 60;
+
+        latestSteps = [
+          { time: shiftTime(wake, screenOffset), title: cfg.step1Title, desc: cfg.step1Desc },
+          { time: shiftTime(wake, airOffset),    title: cfg.step2Title, desc: cfg.step2Desc },
+          { time: shiftTime(wake, bedOffset),    title: cfg.step3Title, desc: cfg.step3Desc },
+          { time: wake,                          title: cfg.step4Title, desc: cfg.step4Desc }
+        ];
+
+        const hoursText = cycles === 6 ? '9 ч 00 мин' : '7 ч 30 мин';
+        sleepWindowNote.textContent = 'Чистый сон: ' + hoursText + ' (' + cycles + ' циклов + 15 мин на засыпание)';
+
+        timelineList.innerHTML = '';
+        latestSteps.forEach((step, idx) => {
+          const isDone = Boolean(plannerState.doneSteps[idx]);
+          const item = document.createElement('div');
+          item.className = 'timeline-item' + (isDone ? ' is-done' : '');
+          item.setAttribute('role', 'checkbox');
+          item.setAttribute('aria-checked', String(isDone));
+          item.setAttribute('tabindex', '0');
+          item.setAttribute('data-step-index', String(idx));
+
+          item.innerHTML =
+            '<div class="timeline-time">' + step.time + '</div>' +
+            '<div class="timeline-body">' +
+              '<div class="timeline-body-title">' + step.title + '</div>' +
+              '<div class="timeline-body-desc">' + step.desc + '</div>' +
+            '</div>' +
+            '<div class="timeline-check" aria-hidden="true">' +
+              '<svg viewBox="0 0 16 16"><path d="M3.2 8.4L6.4 11.6L12.8 4.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+            '</div>';
+
+          item.addEventListener('click', function () { toggleStep(idx); });
+          item.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              toggleStep(idx);
+            }
+          });
+
+          timelineList.appendChild(item);
+        });
+
+        const doneCount = plannerState.doneSteps.filter(Boolean).length;
+        progressReadout.textContent = doneCount + ' / 4 выполнено';
+        timelineProgressFill.style.width = ((doneCount / 4) * 100) + '%';
+        timelineCompleteBanner.classList.toggle('is-visible', doneCount === 4);
+      }
+
+      function toggleStep(idx) {
+        plannerState.doneSteps[idx] = !plannerState.doneSteps[idx];
+        saveState();
+        renderPlanner();
+      }
+
+      wakeBtns.forEach((btn) => {
+        btn.addEventListener('click', function () {
+          plannerState.wakeTime = btn.getAttribute('data-wake');
+          saveState();
+          renderPlanner();
+        });
+      });
+
+      cycleBtns.forEach((btn) => {
+        btn.addEventListener('click', function () {
+          plannerState.cycles = Number(btn.getAttribute('data-cycles')) === 5 ? 5 : 6;
+          saveState();
+          renderPlanner();
+        });
+      });
+
+      customWakeInput.addEventListener('change', function () {
+        if (customWakeInput.value && /^\d{2}:\d{2}$/.test(customWakeInput.value)) {
+          plannerState.wakeTime = customWakeInput.value;
+          saveState();
+          renderPlanner();
+        }
+      });
+
+      problemBtns.forEach((btn) => {
+        btn.addEventListener('click', function () {
+          const p = btn.getAttribute('data-problem');
+          if (problemConfigs[p]) {
+            plannerState.problem = p;
+            saveState();
+            renderPlanner();
+          }
+        });
+      });
+
+      resetChecksBtn.addEventListener('click', function () {
+        plannerState.doneSteps = [false, false, false, false];
+        saveState();
+        renderPlanner();
+      });
+
+      copyPlanBtn.addEventListener('click', function () {
+        const lines = [
+          'Мой вечерний план сна («Сон и Разум»):',
+          ...latestSteps.map((s) => s.time + ' — ' + s.title),
+          sleepWindowNote.textContent
+        ];
+        const text = lines.join('\n');
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            function () { showToast('План скопирован в буфер обмена'); },
+            function () { fallbackCopy(text); }
+          );
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('План скопирован в буфер обмена');
+        } catch (e) {
+          showToast('Не удалось скопировать план');
+        }
+        document.body.removeChild(ta);
+      }
+
+      loadState();
+      renderPlanner();
+    })();
+  </script>
+</body>
+</html>
